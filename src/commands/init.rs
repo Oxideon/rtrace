@@ -1,3 +1,8 @@
+use std::{fs, path::Path};
+
+use crate::utils::file_operations::create_file_with_content;
+
+const BASE_PATH: &str = ".rtrace";
 const BASE_CONFIG_FILE: &str = r#"schema_version = 1
 
 [project]
@@ -23,5 +28,12 @@ generate_folder = true
 "#;
 
 pub fn run_init() {
-    println!("{}", BASE_CONFIG_FILE);
+    if let Err(e) = fs::create_dir_all(BASE_PATH) {
+        eprintln!("Failed to create the .rtrace folder in the root directory:\n{e}");
+    }
+
+    let config_file_path = Path::new(BASE_PATH).join("config.toml");
+    if let Err(e) = create_file_with_content(config_file_path, BASE_CONFIG_FILE) {
+        eprintln!("Failed to create the config file and write the content in it:\n{e}");
+    }
 }
