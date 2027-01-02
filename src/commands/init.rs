@@ -1,6 +1,6 @@
 use std::{fs, path::Path};
 
-use crate::{config::parser::parse_toml, utils::file_operations::create_file_with_content};
+use crate::utils::file_operations::create_file_with_content;
 
 const BASE_PATH: &str = ".rtrace";
 const BASE_CONFIG_FILE: &str = r#"schema_version = 1
