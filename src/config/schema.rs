@@ -1,3 +1,6 @@
+use serde::Deserialize;
+
+#[derive(Deserialize)]
 pub struct Config {
     pub schema_version: u32,
     pub project: ProjectConfig,
@@ -5,10 +8,12 @@ pub struct Config {
     pub result: ResultConfig,
 }
 
+#[derive(Deserialize)]
 pub struct ProjectConfig {
     pub project_name: String,
 }
 
+#[derive(Deserialize)]
 pub struct EngineConfig {
     pub secret_detection_engine: bool,
     pub sensitive_infomation_detection_engine: bool,
@@ -17,6 +22,7 @@ pub struct EngineConfig {
     pub security_detection_engine: bool,
 }
 
+#[derive(Deserialize)]
 pub struct ResultConfig {
     pub generate_in_console: bool,
     pub generate_folder: bool,
