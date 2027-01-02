@@ -1,0 +1,23 @@
+pub struct Config {
+    pub schema_version: u32,
+    pub project: ProjectConfig,
+    pub engines: EngineConfig,
+    pub result: ResultConfig,
+}
+
+pub struct ProjectConfig {
+    pub project_name: String,
+}
+
+pub struct EngineConfig {
+    pub secret_detection_engine: bool,
+    pub sensitive_infomation_detection_engine: bool,
+    pub git_history_engine: bool,
+    pub security_misconfiguration_engine: bool,
+    pub security_detection_engine: bool,
+}
+
+pub struct ResultConfig {
+    pub generate_in_console: bool,
+    pub generate_folder: bool,
+}
