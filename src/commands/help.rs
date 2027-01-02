@@ -28,7 +28,7 @@ fn print_help() {
       scan        Run security scans against a repository
       secrets     Detect potentially exposed credentials and secrets
       files       Identify potentially sensitive files
-      history     Inspect Git history for historical exposures
+      git         Inspect Git history for historical exposures
       config      Audit security-related configurations
       report      Generate and inspect security reports
       rules       Manage detection rules
